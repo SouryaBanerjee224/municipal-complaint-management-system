@@ -1,69 +1,130 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-slate-100">
+      <nav className="bg-blue-950 text-white px-6 md:px-12 py-5 flex justify-between items-center shadow-lg">
+        <div>
+          <h1 className="text-2xl font-bold">🏛️ MCMS</h1>
+          <p className="text-xs text-blue-200">
+            Municipal Complaint Management System
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <Link
+          href="/login"
+          className="bg-white text-blue-950 px-5 py-2 rounded-lg font-semibold hover:bg-blue-100 transition"
+        >
+          Sign In
+        </Link>
+      </nav>
+
+      <section className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white px-6 py-24 md:py-32">
+        <div className="max-w-6xl mx-auto text-center">
+          <span className="inline-block bg-blue-800 border border-blue-600 px-4 py-2 rounded-full text-sm mb-6">
+            Digital Governance • Better Public Services
+          </span>
+
+          <h2 className="text-4xl md:text-6xl font-bold leading-tight">
+            Your Voice Matters.
+            <br />
+            Your City Matters.
+          </h2>
+
+          <p className="text-blue-100 text-lg md:text-xl max-w-2xl mx-auto mt-6 leading-relaxed">
+            Report municipal issues, track complaint progress, and help build a
+            cleaner, safer, and better-managed city.
+          </p>
+
+          <div className="flex flex-col sm:flex-row justify-center gap-4 mt-10">
+            <Link
+              href="/login"
+              className="bg-white text-blue-950 px-8 py-4 rounded-lg font-bold hover:bg-blue-100 transition shadow-lg"
+            >
+              Submit a Complaint →
+            </Link>
+
+            <Link
+              href="/login"
+              className="border border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition"
+            >
+              Track Your Complaint
+            </Link>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="text-center mb-12">
+          <h3 className="text-3xl font-bold text-slate-950">How MCMS Works</h3>
+          <p className="text-slate-600 mt-3">
+            A simple and transparent way to report civic issues.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          {[
+            {
+              icon: "📝",
+              title: "Submit Complaints",
+              description:
+                "Citizens can report problems related to roads, garbage, water supply, drainage, and more.",
+            },
+            {
+              icon: "🔍",
+              title: "Track Progress",
+              description:
+                "Track complaint status and view updates provided by the concerned municipal department.",
+            },
+            {
+              icon: "🏢",
+              title: "Department Management",
+              description:
+                "Administrators can review complaints, assign departments, and update resolution status.",
+            },
+          ].map((feature) => (
+            <div
+              key={feature.title}
+              className="bg-white p-8 rounded-2xl shadow-md border border-slate-200 text-center hover:shadow-lg transition"
+            >
+              <div className="text-5xl mb-5">{feature.icon}</div>
+              <h4 className="text-xl font-bold text-slate-900">
+                {feature.title}
+              </h4>
+              <p className="text-slate-600 mt-3 leading-relaxed">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-blue-50 border-y border-blue-100 px-6 py-16">
+        <div className="max-w-4xl mx-auto text-center">
+          <h3 className="text-3xl font-bold text-slate-950">
+            Together, Let's Improve Our City
+          </h3>
+          <p className="text-slate-600 mt-4">
+            Participate in better civic governance by reporting local municipal
+            issues through one centralized platform.
+          </p>
+
+          <Link
+            href="/login"
+            className="inline-block mt-7 bg-blue-800 hover:bg-blue-900 text-white px-8 py-3 rounded-lg font-semibold transition"
+          >
+            Get Started
+          </Link>
+        </div>
+      </section>
+
+      <footer className="bg-slate-950 text-slate-300 px-6 py-8 text-center">
+        <h4 className="text-lg font-bold text-white">🏛️ MCMS</h4>
+        <p className="text-sm mt-2">Municipal Complaint Management System</p>
+        <p className="text-xs text-slate-500 mt-4">
+          © 2026 MCMS. Academic Project Demonstration.
+        </p>
+      </footer>
+    </main>
   );
 }

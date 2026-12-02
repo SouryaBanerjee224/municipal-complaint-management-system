@@ -1,0 +1,173 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// -------------------- ENUMS --------------------
+
+enum UserRole {
+  CITIZEN
+  ADMIN
+  DEPARTMENT_OFFICER
+}
+
+enum ComplaintCategory {
+  GARBAGE
+  ROADS
+  STREETLIGHTS
+  WATER_SUPPLY
+  DRAINAGE
+  SANITATION
+}
+
+enum ComplaintStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+  REJECTED
+  DUPLICATE
+}
+
+enum DepartmentReportStatus {
+  PENDING
+  ACCEPTED
+  RETURNED
+}
+
+// -------------------- USER MODEL --------------------
+
+model User {
+  id       Int      @id @default(autoincrement())
+  name     String
+  email    String   @unique
+  password String
+  role     UserRole @default(CITIZEN)
+
+  // Department officers belong to one department.
+  departmentId Int?
+  department   Department? @relation("DepartmentOfficers", fields: [departmentId], references: [id], onDelete: SetNull)
+
+  complaints     Complaint[]        @relation("CitizenComplaints")
+  historyUpdates ComplaintHistory[] @relation("HistoryChangedBy")
+
+  departmentReports DepartmentReport[] @relation("DepartmentReportSubmitter")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([departmentId])
+}
+
+// -------------------- DEPARTMENT MODEL --------------------
+
+model Department {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String?
+
+  complaints Complaint[]
+
+  officers User[] @relation("DepartmentOfficers")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// -------------------- COMPLAINT MODEL --------------------
+
+model Complaint {
+  id          Int               @id @default(autoincrement())
+  referenceId String            @unique
+  title       String
+  description String            @db.Text
+  category    ComplaintCategory
+  location    String
+
+  // Existing complaints receive a safe default during migration.
+  wardNumber String @default("Not specified")
+
+  imageUrl String?
+
+  status ComplaintStatus @default(SUBMITTED)
+
+  userId Int
+  user   User @relation("CitizenComplaints", fields: [userId], references: [id], onDelete: Restrict)
+
+  departmentId Int?
+  department   Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+
+  history           ComplaintHistory[]
+  feedback          Feedback?
+  departmentReports DepartmentReport[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([departmentId])
+  @@index([status])
+  @@index([category])
+  @@index([wardNumber])
+}
+
+// -------------------- COMPLAINT HISTORY MODEL --------------------
+
+model ComplaintHistory {
+  id      Int             @id @default(autoincrement())
+  status  ComplaintStatus
+  remarks String?         @db.Text
+
+  complaintId Int
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+
+  changedById Int?
+  changedBy   User? @relation("HistoryChangedBy", fields: [changedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([complaintId])
+}
+
+// -------------------- DEPARTMENT REPORT MODEL --------------------
+
+model DepartmentReport {
+  id Int @id @default(autoincrement())
+
+  reportText String @db.Text
+
+  status DepartmentReportStatus @default(PENDING)
+
+  complaintId Int
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+
+  submittedById Int
+  submittedBy   User @relation("DepartmentReportSubmitter", fields: [submittedById], references: [id], onDelete: Restrict)
+
+  adminRemarks String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([complaintId])
+  @@index([submittedById])
+  @@index([status])
+}
+
+// -------------------- FEEDBACK MODEL --------------------
+
+model Feedback {
+  id      Int     @id @default(autoincrement())
+  rating  Int
+  comment String? @db.Text
+
+  complaintId Int       @unique
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+}
